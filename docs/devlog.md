@@ -101,4 +101,15 @@
   - `gemini-3.5-flash-lite`로 "JWT가 뭐야?" 일반 답변 성공 (GUIDE 1일 차 2단계 기준 통과)
   - Google 공식 문서상 3.5-flash-lite는 무료 등급에서 무료
 - 확인 안 한 것: 무료 등급 하루 한도 정확한 숫자 (포럼에 500회라는 사용자 글만 있음), 이 키의 프로젝트가 무료 등급인지 (AI Studio에서 직접 확인 필요), 모델별 답변 품질 비교
-- 다음 할 일: SPEC 초안 검토, `config.py` 만들기 (GUIDE 1일 차 1단계)
+- 다음 할 일: SPEC 초안 검토, ~~`config.py` 만들기 (GUIDE 1일 차 1단계)~~ (완료, 아래 참고)
+
+### 추가 작업: `config.py` (GUIDE 1일 차 1단계)
+- 한 일: `config.py` 작성. `.env`에서 `GOOGLE_API_KEY` 읽기, SPEC §5 값(LLM·임베딩 모델, 조각 800/100, k 4, 질문 1,000자, 문서 3개), `chroma_db/`·프롬프트 경로. `python config.py`로 값 확인 출력
+- 결정:
+  - 경로는 `config.py` 위치 기준 절대 경로로 만든다 (어느 폴더에서 실행해도 같은 `.env`·`chroma_db/`를 쓰게)
+  - 키가 없어도 import 시 오류를 내지 않는다 (LLM 없는 테스트 T5~T7이 키 없이 돌게). 확인 출력에서 "없음"으로 알려 줌
+  - 콘솔 확인 출력은 `sys.stdout.reconfigure(encoding="utf-8")`로 cp949 깨짐 방지
+  - 컬렉션 이름 `lecture`는 SPEC §5대로 `rag.py`에 둔다
+- 확인한 것: `python config.py` → 키 앞 4글자·길이와 설정값 출력 (키 전체는 출력 안 함), `C:/`에서 실행해도 같은 `.env`·`chroma_db` 경로, `import config` 시 아무것도 출력하지 않음
+- 확인 안 한 것: `.env`가 없을 때 "없음" 안내가 나오는지 (실제 `.env`를 건드리지 않으려고 안 해 봄)
+- 다음 할 일: `rag.py` `load_and_split()` (GUIDE 1일 차 3단계, 2단계 Gemini 호출은 완료), SPEC 초안 검토
