@@ -112,4 +112,13 @@
   - 컬렉션 이름 `lecture`는 SPEC §5대로 `rag.py`에 둔다
 - 확인한 것: `python config.py` → 키 앞 4글자·길이와 설정값 출력 (키 전체는 출력 안 함), `C:/`에서 실행해도 같은 `.env`·`chroma_db` 경로, `import config` 시 아무것도 출력하지 않음
 - 확인 안 한 것: `.env`가 없을 때 "없음" 안내가 나오는지 (실제 `.env`를 건드리지 않으려고 안 해 봄)
-- 다음 할 일: `rag.py` `load_and_split()` (GUIDE 1일 차 3단계, 2단계 Gemini 호출은 완료), SPEC 초안 검토
+- 다음 할 일: `rag.py` `load_and_split()` (GUIDE 1일 차 3단계, 2단계 Gemini 호출은 완료), ~~SPEC 초안 검토~~ (완료, 아래 참고)
+
+### 추가 작업: SPEC 검토 완료
+- 한 일: 사용자가 `docs/SPEC.md` 검토 (수정 사항 없음). 제목을 "v1.0 초안" → "v1.0 (확정)"으로, 변경 이력에 한 줄. GUIDE 0.3 "PDF만 지원" → "PDF와 Markdown만 지원"으로 SPEC과 맞춤
+- 결정 (선택 카드):
+  - SPEC v1.0 확정. 이후 변경은 변경 이력에 기록
+  - GUIDE 0.3을 SPEC에 맞춤
+  - 제출 체크리스트의 "시연 자료"는 필수 아님 → "테스트 결과"로 둔 현재 상태 유지
+- 확인한 것: 수정한 문장이 각 문서에 한 번씩만 있었음
+- 다음 할 일: `rag.py` `load_and_split()` (GUIDE 1일 차 3단계)
