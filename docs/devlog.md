@@ -88,4 +88,17 @@
 - 확인한 것: 수정한 문장이 각 문서에 한 번씩만 있었음, Mermaid 블록 3개
 - 확인 안 한 것: Mermaid 그림이 GitHub·VS Code에서 오류 없이 그려지는지 (렌더링 도구 없음), SPEC 앵커 링크가 GitHub에서 맞게 이동하는지
 - 발견: GUIDE 0.3 "텍스트 추출이 가능한 PDF만 지원"이 SPEC(§1 범위: PDF와 Markdown)과 다름 → 아직 안 고침
-- 다음 할 일: Gemini 호출 확인, SPEC 초안 검토
+- 다음 할 일: ~~Gemini 호출 확인~~ (완료, 아래 참고), SPEC 초안 검토
+
+### 추가 작업: Gemini 호출 확인
+- 한 일: `.env` 키로 LLM·임베딩을 한 번씩 호출 (임시 스크립트, 프로젝트에 넣지 않음). 키로 쓸 수 있는 모델 목록 조회, 후보 3개 Tool 호출 비교. SPEC §5·결정 기록·변경 이력, GUIDE 기술 스택 표·config 예시의 모델 이름 수정
+- 결정: LLM은 `gemini-3.5-flash-lite` (선택 카드). 임베딩은 `models/gemini-embedding-001` 그대로
+- 문제와 해결: `gemini-2.5-flash`가 404 "no longer available to new users" (모델 목록에는 나오지만 호출은 막힘) → 후보 비교 후 교체
+- 확인한 것:
+  - 키를 `.env`에서 읽음 (앞 4글자만 출력)
+  - 임베딩 성공, 벡터 길이 3072
+  - Tool 호출 비교 ("업로드한 문서에서 JWT 인증 방식 설명해줘"): 3.5-flash-lite 4.5초 / 3.5-flash 9.9초 / 3.8-flash 76.8초, 셋 다 `search_docs(query="JWT 인증 방식")` 호출
+  - `gemini-3.5-flash-lite`로 "JWT가 뭐야?" 일반 답변 성공 (GUIDE 1일 차 2단계 기준 통과)
+  - Google 공식 문서상 3.5-flash-lite는 무료 등급에서 무료
+- 확인 안 한 것: 무료 등급 하루 한도 정확한 숫자 (포럼에 500회라는 사용자 글만 있음), 이 키의 프로젝트가 무료 등급인지 (AI Studio에서 직접 확인 필요), 모델별 답변 품질 비교
+- 다음 할 일: SPEC 초안 검토, `config.py` 만들기 (GUIDE 1일 차 1단계)

@@ -17,7 +17,7 @@
 | LangChain | 문서 처리 및 Agent 구성 | `langchain`, `langchain-community`, `langchain-text-splitters` |
 | ChromaDB | 벡터 데이터 저장 및 검색 | `langchain-chroma` (로컬 `chroma_db/` 폴더) |
 | Embedding Model | 문서 벡터 변환 | Gemini `models/gemini-embedding-001` |
-| LLM | 답변 생성, Tool 선택 | Gemini Flash 계열 (예: `gemini-2.5-flash`) |
+| LLM | 답변 생성, Tool 선택 | Gemini Flash 계열 (`gemini-3.5-flash-lite`) |
 | Streamlit | 문서 업로드 및 채팅 | `streamlit` |
 | 테스트 | 정상·예외 테스트 | `pytest` |
 
@@ -232,7 +232,7 @@ import os
 from dotenv import load_dotenv
 load_dotenv()
 GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
-LLM_MODEL = "gemini-2.5-flash"
+LLM_MODEL = "gemini-3.5-flash-lite"
 EMBED_MODEL = "models/gemini-embedding-001"
 CHUNK_SIZE, CHUNK_OVERLAP = 800, 100
 CHROMA_DIR = "chroma_db"
