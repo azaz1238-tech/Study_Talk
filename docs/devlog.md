@@ -80,4 +80,12 @@
 - 문제와 해결: 콘솔 출력이 cp949라 한국어·`—` 출력에서 `UnicodeEncodeError` → `PYTHONIOENCODING=utf-8`로 실행해 해결. 이후 콘솔 확인 코드에서도 같은 문제가 날 수 있음
 - 확인한 것: SPEC §5 설정(800자/100자)으로 나누면 조각 7개(570~786자), 모든 조각에 "JWT" 포함, "날씨"·"기온"·"비가" 0회, BOM 없음
 - 확인 안 한 것: 실제 임베딩·검색 결과("JWT" 검색 시 3·4절 조각이 위에 오는지), 문제 5개 출제가 자연스러운지
-- 다음 할 일: `docs/architecture.md` 작성, Gemini 호출 확인, SPEC 초안 검토
+- 다음 할 일: ~~`docs/architecture.md` 작성~~ (완료, 아래 참고), Gemini 호출 확인, SPEC 초안 검토
+
+### 추가 작업: `docs/architecture.md` 작성
+- 한 일: `docs/architecture.md` 작성 (1 전체 구성도 · 2 호출 규칙 · 3 문서 등록/질문 처리 순서도 · 4 파일별 역할 · 5 데이터와 외부 서비스, 질문당 Gemini 호출 수). SPEC §7·결정 기록·변경 이력, GUIDE 2장 호출 방향 문장 수정
+- 결정: 중간 층을 건너뛰는 호출은 허용하고 거꾸로만 금지 (선택 카드. 학습용으로 어느 쪽이 나은지 묻고 설명 들은 뒤 결정). 건너뛰는 곳은 문서 등록 `app.py`→`rag.py`, 문서 미등록 검사 `agent.py`→`rag.py` 두 곳
+- 확인한 것: 수정한 문장이 각 문서에 한 번씩만 있었음, Mermaid 블록 3개
+- 확인 안 한 것: Mermaid 그림이 GitHub·VS Code에서 오류 없이 그려지는지 (렌더링 도구 없음), SPEC 앵커 링크가 GitHub에서 맞게 이동하는지
+- 발견: GUIDE 0.3 "텍스트 추출이 가능한 PDF만 지원"이 SPEC(§1 범위: PDF와 Markdown)과 다름 → 아직 안 고침
+- 다음 할 일: Gemini 호출 확인, SPEC 초안 검토

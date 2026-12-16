@@ -124,7 +124,7 @@ Study_Talk/
 
 `[추가]` 표시는 권장 구조에 덧붙인 파일이다. 문서 처리 코드가 길어서 `tools.py`에서 `rag.py`로 분리했다.
 
-**파일끼리 부르는 방향:** `app.py` → `agent.py` → `tools.py` → `rag.py` → `config.py`. 반대 방향으로는 부르지 않는다.
+**파일끼리 부르는 방향:** `app.py` → `agent.py` → `tools.py` → `rag.py` → `config.py`. 반대 방향으로는 부르지 않는다. 중간 층을 건너뛰는 호출(문서 등록 `app.py` → `rag.py`)은 괜찮다. 자세한 규칙은 `docs/architecture.md` 2장.
 
 ---
 
