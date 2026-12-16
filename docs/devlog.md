@@ -121,4 +121,26 @@
   - GUIDE 0.3을 SPEC에 맞춤
   - 제출 체크리스트의 "시연 자료"는 필수 아님 → "테스트 결과"로 둔 현재 상태 유지
 - 확인한 것: 수정한 문장이 각 문서에 한 번씩만 있었음
-- 다음 할 일: `rag.py` `load_and_split()` (GUIDE 1일 차 3단계)
+- 다음 할 일: ~~`rag.py` `load_and_split()` (GUIDE 1일 차 3단계)~~ (완료, 아래 참고)
+
+### 추가 작업: `rag.py` (GUIDE 1일 차 3·4·5단계)
+- 한 일: 단계마다 콘솔 확인하며 작성
+  - 3단계 `load_and_split()`: PDF(쪽마다, 쪽 번호 1부터)·MD 읽기 → 800/100자 조각 → 메타데이터 `source`·`page`(PDF만)·`file_hash`
+  - 4단계 `get_store()`·`build_index()`·`is_registered()`·`list_docs()`·`has_docs()`: 해시로 중복 검사, 조각 id `해시-번호`, 임베딩 오류 시 일부 저장분 삭제
+  - 5단계 `search()`: 문서 없으면 빈 목록, 있으면 k(4)개
+  - 사용자 안내용 오류 `DocumentError` (문구는 SPEC §6.3)
+- 결정:
+  - 파일 읽기에 `langchain_community` 로더 대신 `pypdf`·`Path.read_text` 직접 사용 (`langchain-community` 지원 종료 경고. 새 라이브러리 아님). GUIDE 예시 코드와 다름
+  - 업로드 파일용으로 `name` 인자를 둠 (임시 파일로 저장해도 출처에 원래 파일명)
+  - `.pdf`·`.md` 외 확장자는 "PDF 또는 Markdown 파일만 등록할 수 있습니다: {파일명}" (업로드 창에서 이미 막히므로 SPEC §6.3에는 없음, 안전장치)
+- 문제와 해결: `langchain_community` import 시 DeprecationWarning → 위처럼 로더 교체로 해결
+- 확인한 것:
+  - 샘플 교안 → 조각 7개, 첫 조각 메타데이터 `{'source': 'sample_lecture.md', 'file_hash': 'c8fbe3e76b11fa32'}`
+  - 빈 MD·글자 없는 PDF → "텍스트를 추출할 수 없는 파일입니다: {파일명}", `.txt` → 거부, 직접 만든 2쪽 PDF → 쪽 번호 1·2
+  - 첫 등록 `added` 7조각, 두 번째 `duplicate`(임베딩 생략), 프로그램 다시 켜도 7조각 유지, `chroma_db/`는 git에 안 잡힘
+  - 임베딩 오류 흉내(1조각 저장 후 예외) → "잠시 후 다시 시도해 주세요", 조각 수 8 → 7로 되돌아감
+  - "JWT 구조" 검색 → 거리 0.417(4절 페이로드)·0.453(3절 JWT) 순, "오늘 날씨 어때?" → 거리 0.85 이상 (그래도 조각 4개는 나옴)
+  - 빈 DB(임시 폴더) → `has_docs` False, `search` 빈 목록
+- 확인 안 한 것: 한국어 PDF·실제 스캔본 PDF (직접 만든 영문 PDF만 확인), 실제 429 오류 상황, 파일 여러 개 등록
+- 메모: 벡터 검색은 상관없는 질문에도 조각을 돌려준다 → T4("찾을 수 없습니다")는 시스템 프롬프트가 맡는다. 거리 기준값으로 거르는 방법은 필요하면 3일 차에 검토. `requirements.txt`의 `langchain-community`는 지금 안 쓰지만 그대로 둠
+- 다음 할 일: `tools.py` `search_docs` (GUIDE 1일 차 6단계)
