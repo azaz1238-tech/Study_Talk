@@ -1,0 +1,61 @@
+# 개발 로그 (devlog)
+
+> 날짜마다 한 칸. 작업이 하나 끝날 때마다 아래 항목에 한 줄씩 더한다.
+> 명세를 바꾸는 결정이면 `docs/SPEC.md` 변경 이력에도 적는다.
+
+<!-- 칸 양식
+## YYYY-MM-DD (N일 차)
+- 한 일:
+- 결정:
+- 문제와 해결:
+- 확인한 것:
+- 확인 안 한 것:
+- 다음 할 일:
+-->
+
+## 2026-12-16 (1일 차)
+- 한 일:
+  - 문서 파일을 `docs/`로 옮기고, 계획 문서를 `docs/GUIDE.md` 하나로 통일 (PLAN.md 내용 취합, 쓰지 않는 워크플로 문서 2개 삭제)
+  - 루트에 `CLAUDE.md` 작성 (GUIDE.md 템플릿 기준)
+  - `.env`, `.env.example` 작성 (`GOOGLE_API_KEY` 자리만, BOM 없는 UTF-8)
+  - `git init`, GitHub 저장소 `azaz1238-tech/Study_Talk` 연결 (원격 README 커밋 위에 맞춤, 아직 내 커밋 없음)
+  - `docs/devlog.md` 작성, 결정 사항은 선택 카드로 묻기 규칙을 `CLAUDE.md`에 추가
+  - `docs/SPEC.md` v1.0 초안 작성 (1일 차 ①②: §1 개요 ~ §7 구조, 수용 기준, Tool 명세, 안내 문구 표)
+- 결정:
+  - 기능 ID는 GUIDE.md 번호 사용. P1 = F-09 대화 기록, F-10 문제 풀고 채점 / P2 = F-11 내려받기
+  - Claude 규칙은 루트 `CLAUDE.md` 한 곳에만 둔다
+  - 시연 교안: 직접 만든 Markdown (`data/sample_lecture.md`)
+  - P1은 F-10 문제 풀고 채점을 먼저
+  - 일정: 2026-12-16 ~ 12-18, 하루 8시간 (오늘이 1일 차)
+  - 첫 커밋은 폴더 이름을 바꾼 뒤에 한다
+  - 중복 등록 판단은 파일 내용 해시, 질문 최대 1,000자
+- 문제와 해결:
+  - 폴더 이름 `StudyTalk` → `Study_Talk` 변경이 "사용 중" 오류로 실패 → VS Code를 닫고 직접 바꾸기로 함. 바꾼 뒤 `.venv` 다시 만들어야 함
+  - PowerShell이 `.env`에 BOM을 붙임 → python-dotenv가 키를 못 읽을 수 있어 BOM 없이 다시 저장
+- 확인한 것:
+  - `.env`가 `git status`에 안 나옴 (`.gitignore` 적용)
+  - `.env` 앞에 BOM 없음
+  - 지운 문서를 가리키는 링크가 남아 있지 않음
+- 확인 안 한 것:
+  - 실제 API 키 발급·입력, 키로 Gemini 호출
+  - `requirements.txt` 패키지가 `.venv`에 설치되어 있는지
+  - `.vscode/`를 커밋할지 여부
+- 다음 할 일:
+  - ~~폴더 이름 변경 → `.venv` 다시 만들기~~ (완료, 아래 참고)
+  - ~~첫 커밋·push (`.vscode/` 포함 여부 결정)~~ (완료, 아래 참고)
+  - `docs/SPEC.md` 초안 검토 (특히 §3 수용 기준, §6.3 안내 문구)
+  - `data/sample_lecture.md` 작성, `docs/architecture.md` 작성 (1일 차 ③)
+
+### 추가 작업: `.venv` 다시 만들기
+- 한 일: 폴더 이름 변경(`StudyTalk` → `Study_Talk`) 후 `.venv` 삭제·재생성 (Python 3.12.10), `requirements.txt` 설치
+- 결정: 경로가 깨진 `.venv`는 고치지 않고 지우고 다시 만든다 (선택 카드로 결정)
+- 문제와 해결: 옛 `.venv`는 `python.exe`는 동작했지만 `streamlit.exe`·`pytest.exe`·`pip.exe`가 출력 없이 실패, `activate`도 옛 경로를 가리킴 → 재생성으로 해결
+- 확인한 것: `streamlit version`(1.68.0)·`pytest --version`(9.2.0)·`pip --version` 정상, `activate.bat`이 새 경로, `pip check` 이상 없음, 설치 목록이 `requirements.txt` 134개와 일치, langchain·langchain_google_genai·chromadb·streamlit·dotenv import 성공
+- 확인 안 한 것: VS Code가 새 `.venv` 인터프리터를 선택했는지, API 키로 Gemini 호출
+- 다음 할 일: 첫 커밋·push (`.vscode/` 포함 여부 결정)
+
+### 추가 작업: 첫 커밋·push
+- 한 일: 문서(`docs/`), `CLAUDE.md`, `.env.example`, `.gitignore`, `requirements.txt`, `.vscode/settings.json` 첫 커밋 후 `origin/main`에 push
+- 결정: `.vscode/settings.json`은 커밋에 포함 (`python.terminal.useEnvFile`만 있고 비밀 정보 없음, 선택 카드로 결정)
+- 확인한 것: 커밋 전에 `.env`가 스테이징 목록에 없음, 커밋할 파일에 API 키 형태의 문자열 없음
+- 다음 할 일: `docs/SPEC.md` 초안 검토, `data/sample_lecture.md`·`docs/architecture.md` 작성
